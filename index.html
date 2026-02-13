@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                background-color: #ff6b9d;
+            }
+            50% {
+                background-color: #ff85ad;
+            }
+        }
+
+        .characters {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .character {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .character.boy {
+            animation-delay: 0s;
+        }
+
+        .character.girl {
+            animation-delay: 0.5s;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .boy .avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .girl .avatar {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .boy .name {
+            color: #667eea;
+        }
+
+        .girl .name {
+            color: #f5576c;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin: 20px 0;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            right: 15%;
+            top: 30%;
+            animation-delay: 0.3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 20%;
+            bottom: 20%;
+            animation-delay: 0.6s;
+        }
+
+        .heart:nth-child(4) {
+            right: 10%;
+            bottom: 25%;
+            animation-delay: 0.9s;
+        }
+
+        .message {
+            font-size: 18px;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .no-btn:hover {
+            background: #d0d0d0;
+            transform: translateX(10px);
+        }
+
+        .ring {
+            display: inline-block;
+            font-size: 40px;
+            animation: rotate 4s linear infinite;
+            margin: 0 10px;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            color: white;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .fireworks {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 15px;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .characters {
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .ring {
+                font-size: 30px;
+                margin: 0 5px;
+            }
+
+            .success-message {
+                font-size: 18px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .message {
+                font-size: 14px;
+            }
+
+            .avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+
+            .name {
+                font-size: 14px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            button {
+                width: 100%;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer">
+        <div class="heart">❤</div>
+        <div class="heart">❤</div>
+        <div class="heart">❤</div>
+        <div class="heart">❤</div>
+    </div>
+
+    <div class="container">
+        <div class="characters">
+            <div class="character boy">
+                <div class="avatar">👨</div>
+                <div class="name">Boy</div>
+            </div>
+
+            <div class="ring">💍</div>
+
+            <div class="character girl">
+                <div class="avatar">👩</div>
+                <div class="name">Girl</div>
+            </div>
+        </div>
+
+        <h1>Will You Marry Me? 💕</h1>
+
+        <p class="message">
+            💫 You are my everything. You make every moment special. Will you be my wife and create endless beautiful memories together? 💫
+        </p>
+
+        <div class="buttons">
+            <button class="yes-btn" onclick="handleYes()">💕 Yes! I Do 💕</button>
+            <button class="no-btn" onclick="handleNo()">Maybe Later</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            ✨ You've made me the happiest person! 🎉 Let's celebrate forever! 🥂✨
+        </div>
+    </div>
+
+    <script>
+        function handleYes() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Create confetti
+            createConfetti();
+            
+            // Disable buttons
+            document.querySelectorAll('button').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+            });
+        }
+
+        function handleNo() {
+            const yesBtn = document.querySelector('.yes-btn');
+            const noBtn = document.querySelector('.no-btn');
+            
+            // Move the yes button to a new random position
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            
+            yesBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Funny message
+            noBtn.textContent = 'Try Again! 😄';
+        }
+
+        function createConfetti() {
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+                confetti.textContent = ['🎉', '🎊', '💕', '✨', '🌹'][Math.floor(Math.random() * 5)];
+                confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Add fall animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
